@@ -1,0 +1,2 @@
+# Wemyss-Bay
+Website

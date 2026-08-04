@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wemyss Bay Caravan — Book Your Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav" id="siteNav">
+  <div class="nav-inner">
+    <div class="brand-name">Wemyss Bay</div>
+    <div class="nav-links">
+      <a href="#gallery">Gallery</a>
+      <a href="#details">Details</a>
+      <a href="#book" class="nav-cta">Book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-bg" src="img/hero_exterior.jpg" alt="Caravan exterior with decking overlooking the sea">
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Wemyss Bay · Scotland</span>
+    <h1>A quiet stay,<br>right on the water.</h1>
+    <p class="hero-sub">A private holiday caravan with a decked veranda and uninterrupted sea views. Real-time availability, secure deposit booking.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-primary">Check Availability</a>
+      <a href="#gallery" class="btn btn-ghost">View the Caravan</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <p class="intro-text reveal">Wake to the tide. Coffee on the deck. A slower kind of morning, looking out over the Firth of Clyde.</p>
+    </div>
+  </section>
+
+  <section class="plates" id="gallery">
+    <div class="wrap">
+      <div class="plates-head reveal">
+        <span class="eyebrow">The Caravan</span>
+        <h2>Every room, in full view.</h2>
+      </div>
+      <div class="plate-grid">
+        <div class="plate wide reveal">
+          <img src="img/hero_exterior.jpg" alt="Exterior decking and sea view" loading="lazy">
+          <span class="plate-caption">The View</span>
+        </div>
+        <div class="plate reveal">
+          <img src="img/plate_lounge.jpg" alt="Lounge and dinette" loading="lazy">
+          <span class="plate-caption">The Lounge</span>
+        </div>
+        <div class="plate reveal">
+          <img src="img/plate_kitchen.jpg" alt="Fitted kitchen" loading="lazy">
+          <span class="plate-caption">The Kitchen</span>
+        </div>
+        <div class="plate reveal">
+          <img src="img/plate_bedroom.jpg" alt="Double bedroom" loading="lazy">
+          <span class="plate-caption">The Bedroom</span>
+        </div>
+        <div class="plate reveal">
+          <img src="img/plate_bathroom.jpg" alt="Bathroom with shower" loading="lazy">
+          <span class="plate-caption">The Bathroom</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="details">
+    <div class="split-inner">
+      <div class="split-media reveal">
+        <img src="img/split_view.jpg" alt="Sea view from the caravan window" loading="lazy">
+      </div>
+      <div class="split-content reveal">
+        <span class="eyebrow">The Details</span>
+        <h2>A quiet base for a coastal escape.</h2>
+        <p>Set on a private deck with sea views, this well-kept holiday caravan pairs an open-plan lounge and dinette with a fitted kitchen, a double bedroom, a single bedroom, and a bathroom with shower.</p>
+        <ul class="amenity-list">
+          <li>Full kitchen & fridge</li>
+          <li>Bathroom with shower</li>
+          <li>Private decking</li>
+          <li>Uninterrupted sea view</li>
+          <li>Flat-screen TV</li>
+          <li>Double & single bedroom</li>
+        </ul>
+        <div class="stat-strip">
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Sleeps</div></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Bedrooms</div></div>
+          <div class="stat"><div class="stat-num">£XX</div><div class="stat-label">Per Night</div></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Night Min.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="book">
+    <div class="wrap">
+      <div class="booking-head reveal">
+        <span class="eyebrow">Availability</span>
+        <h2>Check dates & book.</h2>
+        <p>Select a start and end date. A small deposit confirms your booking instantly — the balance is due on arrival.</p>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="cal-pane">
+          <div class="cal-head">
+            <div class="cal-title" id="calMonthLabel">Month Year</div>
+            <div class="cal-nav">
+              <button id="prevMonth" aria-label="Previous month">&larr;</button>
+              <button id="nextMonth" aria-label="Next month">&rarr;</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <div class="legend-item"><span class="legend-swatch" style="background:transparent;"></span>Available</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:rgba(184,146,90,0.12);"></span>Booked / held</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--brass);"></span>Selected</div>
+          </div>
+          <div class="cal-loading" id="calStatus"></div>
+        </div>
+
+        <div class="form-pane">
+          <div class="form-eyebrow">Booking Request</div>
+          <h3>Your stay</h3>
+          <p class="deposit-note" id="depositNote">Loading deposit details…</p>
+          <div class="selected-dates">
+            <div class="date-chip"><span class="lbl">Check-in</span><span id="chipStart">Select a date</span></div>
+            <div class="date-chip"><span class="lbl">Check-out</span><span id="chipEnd">Select a date</span></div>
+          </div>
+          <div class="form-error" id="formError"></div>
+          <form id="bookingForm">
+            <div class="field"><label for="name">Full name</label><input type="text" id="name" required></div>
+            <div class="field"><label for="email">Email</label><input type="email" id="email" required></div>
+            <div class="field"><label for="phone">Phone</label><input type="tel" id="phone"></div>
+            <div class="field"><label for="message">Anything we should know?</label><textarea id="message" placeholder="Group size, questions..."></textarea></div>
+            <div class="submit-row">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Pay Deposit & Book</button>
+              <span class="form-note">Secure payment via Stripe</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">Wemyss Bay</div>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a href="tel:+441234567890">+44 1234 567890</a>
+      <a href="#book">Book Now</a>
+    </div>
+  </div>
+  <div class="footer-bottom wrap">Replace contact details above with your own · A quiet stay by the water</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
